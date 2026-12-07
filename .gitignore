@@ -1,0 +1,9 @@
+.env
+.env.local
+.neon
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+backend/sumber_rejeki.db
+node_modules/
