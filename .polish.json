@@ -1,0 +1,35 @@
+{
+  "include": [
+    "frontend/src/pages/*.tsx",
+    "frontend/src/components/*.tsx",
+    "frontend/src/index.css"
+  ],
+  "principles": [
+    {
+      "id": "ERP-DESIGN",
+      "name": "Enterprise SaaS Precision",
+      "rules": [
+        "Avoid generic purple or neon gradients and heavy drop shadows on cards",
+        "Use light canvas #F8FAFC with #FFFFFF surfaces and 1px #E2E8F0 borders",
+        "Never leave placeholder text, lorem ipsum, or unimplemented mock labels in UI copy"
+      ]
+    },
+    {
+      "id": "ERP-TYPO",
+      "name": "Tabular Numeric Discipline",
+      "rules": [
+        "Format all Rupiah currency values, stock quantities, distances, and transaction IDs with JetBrains Mono and tabular-nums",
+        "Ensure high contrast text (#0F172A primary, #059669 emerald, #D97706 amber, #E11D48 rose)"
+      ]
+    },
+    {
+      "id": "ERP-UX",
+      "name": "Operational States & Accessibility",
+      "rules": [
+        "Interactive buttons and form submissions show explicit loading and disabled states",
+        "Every data view handles loading, empty, and error states cleanly",
+        "Modals and form controls include accessible labels and keyboard focus states"
+      ]
+    }
+  ]
+}

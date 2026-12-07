@@ -58,6 +58,7 @@ from schemas import (
     ReturRequest,
     ReturResponse,
     RunTestsResponse,
+    TransaksiDetailResponse,
     TransaksiOut,
     TransaksiRequest,
 )
@@ -102,14 +103,12 @@ def _stok_map(db: Session) -> dict:
     return stok
 
 
-def _trx_to_dict(db: Session, trx: Transaksi, pel_nama: str | None = None) -> dict:
+def _trx_to_dict(db: Session, trx: Transaksi, pel: Pelanggan | None = None) -> dict:
     """Mengonversi objek ORM Transaksi beserta detailnya ke dictionary."""
-    if pel_nama is None:
+    if pel is None:
         pel = db.query(Pelanggan).filter_by(id=trx.id_pelanggan).first()
-        pel_nama = pel.nama if pel else trx.id_pelanggan
-        pel_tipe = pel.tipe if pel else "Ritel"
-    else:
-        pel_tipe = "Ritel"
+    pel_nama = pel.nama if pel else trx.id_pelanggan
+    pel_tipe = pel.tipe if pel else "Ritel"
     details = db.query(DetailTransaksi).filter_by(no_trx=trx.no_trx).all()
     p_map = {p.kode: p.nama for p in db.query(Produk).all()}
     return {
@@ -135,7 +134,7 @@ def _trx_to_dict(db: Session, trx: Transaksi, pel_nama: str | None = None) -> di
 
 def _all_trx_dicts(db: Session) -> list:
     """Mengambil seluruh transaksi DB dalam format dictionary Core Engine."""
-    pel_map = {p.id: p.nama for p in db.query(Pelanggan).all()}
+    pel_map = {p.id: p for p in db.query(Pelanggan).all()}
     return [_trx_to_dict(db, t, pel_map.get(t.id_pelanggan)) for t in db.query(Transaksi).all()]
 
 
@@ -247,7 +246,7 @@ def simulasi_transaksi(payload: TransaksiRequest, db: Session = Depends(get_db))
             items=items,
             produk_map=_produk_map(db),
             piutang_berjalan=_piutang_pelanggan(db, pel.id),
-            salesman=payload.salesman,
+            salesman=payload.nama_sales or payload.salesman,
             tanggal=payload.tanggal,
         )
     except ValueError as exc:
@@ -271,7 +270,7 @@ def buat_transaksi_baru(payload: TransaksiRequest, db: Session = Depends(get_db)
             items=[i.model_dump() for i in payload.items],
             produk_map=_produk_map(db),
             piutang_berjalan=_piutang_pelanggan(db, pel.id),
-            salesman=payload.salesman,
+            salesman=payload.nama_sales or payload.salesman,
             tanggal=payload.tanggal,
         )
     except ValueError as exc:
@@ -301,6 +300,40 @@ def buat_transaksi_baru(payload: TransaksiRequest, db: Session = Depends(get_db)
         ))
     db.commit()
     return trx_data
+
+
+@app.get("/api/transaksi/{no_trx}", response_model=TransaksiDetailResponse)
+def get_transaksi_detail(no_trx: str, db: Session = Depends(get_db)):
+    """Mengambil detail transaksi beserta daftar item yang dibeli untuk validasi retur."""
+    trx_row = db.query(Transaksi).filter_by(no_trx=no_trx).first()
+    if not trx_row:
+        raise HTTPException(status_code=404, detail="Transaksi tidak ditemukan.")
+    trx_dict = _trx_to_dict(db, trx_row)
+    return TransaksiDetailResponse(
+        no_trx=trx_dict["no_trx"],
+        id_pelanggan=trx_dict["id_pelanggan"],
+        nama_pelanggan=trx_dict["nama_pelanggan"],
+        tipe_pelanggan=trx_dict["tipe_pelanggan"],
+        salesman=trx_dict["salesman"],
+        kode_gudang="GDG-JKT",
+        tanggal=trx_dict["tanggal"],
+        jatuh_tempo=trx_dict["jatuh_tempo"],
+        status=trx_dict["status"],
+        total=trx_dict["total"],
+        sisa_piutang=trx_dict["sisa_piutang"],
+        items=[
+            {
+                "kode_produk": d["kode"],
+                "nama_produk": d["nama"],
+                "qty": d["qty"],
+                "qty_retur": d["qty_retur"],
+                "harga_satuan": d["harga_satuan"],
+                "harga_netto": d["harga_netto"],
+                "subtotal": d["subtotal"],
+            }
+            for d in trx_dict["detail"]
+        ],
+    )
 
 
 @app.post("/api/mutasi/rekomendasi", response_model=MutasiRekomendasiResponse)

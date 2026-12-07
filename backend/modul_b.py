@@ -112,7 +112,9 @@ def komisi(daftar_transaksi: list, salesman: str | None = None) -> float | dict:
     for trx in daftar_transaksi:
         if trx.get("status") != "Lunas":
             continue
-        nama = trx.get("salesman", "Admin")
+        nama = trx.get("nama_sales") or trx.get("salesman", "Admin")
+        if nama == "PORTAL_MITRA":
+            continue
         nilai = round(float(trx["total"]) * TARIF_KOMISI, 2)
         rekap[nama] = round(rekap.get(nama, 0.0) + nilai, 2)
     if salesman is not None:
@@ -144,6 +146,7 @@ def daftar_umur_piutang(
         telat = max(0, (acuan - tgl_tempo).days)
         hasil.append({
             "no_trx": trx["no_trx"],
+            "id_pelanggan": trx.get("id_pelanggan", ""),
             "nama_pelanggan": trx["nama_pelanggan"],
             "sisa_piutang": trx["sisa_piutang"],
             "umur_hari": umur,

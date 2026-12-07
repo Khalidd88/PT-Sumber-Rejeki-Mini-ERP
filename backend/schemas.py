@@ -85,6 +85,7 @@ class TransaksiRequest(BaseModel):
     kode_gudang: str = "GDG-JKT"
     items: list[ItemTransaksiIn]
     salesman: str = "Admin"
+    nama_sales: str | None = None
     no_trx: str | None = None
     tanggal: str | None = None
 
@@ -188,10 +189,40 @@ class MutasiEksekusiResponse(BaseModel):
     status: str
 
 
+class TransaksiDetailItemOut(BaseModel):
+    """Rincian item produk yang dibeli dalam satu transaksi."""
+
+    kode_produk: str
+    nama_produk: str
+    qty: int
+    qty_retur: int
+    harga_satuan: float
+    harga_netto: float
+    subtotal: float
+
+
+class TransaksiDetailResponse(BaseModel):
+    """Response detail transaksi lengkap beserta daftar item untuk kebutuhan retur."""
+
+    no_trx: str
+    id_pelanggan: str
+    nama_pelanggan: str
+    tipe_pelanggan: str
+    salesman: str
+    kode_gudang: str
+    tanggal: str
+    jatuh_tempo: str
+    status: str
+    total: float
+    sisa_piutang: float
+    items: list[TransaksiDetailItemOut]
+
+
 class PiutangOut(BaseModel):
     """Response daftar umur piutang aktif."""
 
     no_trx: str
+    id_pelanggan: str
     nama_pelanggan: str
     sisa_piutang: float
     umur_hari: int

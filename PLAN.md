@@ -16,16 +16,16 @@
   - [x] Verifikasi seluruh endpoint di `http://localhost:8000/docs` (terverifikasi otomatis via `pytest backend/test_api.py`).
 
 ## Track B: Frontend (Dikerjakan Partner di `frontend/`)
-- [ ] **Phase 1 — Setup & Peta 3D**
-  - [ ] Init React + Vite + TypeScript + Tailwind CSS + Lucide + Recharts + `maplibre-gl`.
-  - [ ] Setup `src/lib/api.ts` (Axios ke `http://localhost:8000` dengan fallback mock data sementara).
-  - [ ] Bangun komponen Peta 3D (`OpenFreeMap` + `fill-extrusion` gedung 3D + rute OSRM).
-- [ ] **Phase 2 — Halaman Utama**
-  - [ ] Login 2 Portal + Quick Role Switcher di sidebar.
-  - [ ] Command Center (KPI, Recharts terlaris/margin, mini-map).
-  - [ ] Smart POS Split-Screen (live diskon, progress bar tier, alert kredit, modal mutasi 3D).
-  - [ ] Radar Piutang, Retur & Leaderboard Komisi Sales.
-  - [ ] System Verification (Test Runner UI) & Portal Mitra Distributor.
+- [x] **Phase 1 — Setup & Peta 3D**
+  - [x] Init React + Vite + TypeScript + Tailwind CSS + Lucide + Recharts + `maplibre-gl`.
+  - [x] Setup `src/lib/api.ts` (Axios ke `http://localhost:8000` dengan fallback mock data sementara).
+  - [x] Bangun komponen Peta 3D (`OpenFreeMap` + `fill-extrusion` gedung 3D + rute OSRM).
+- [x] **Phase 2 — Halaman Utama**
+  - [x] Login 2 Portal + Quick Role Switcher di sidebar.
+  - [x] Command Center (KPI, Recharts terlaris/margin, mini-map).
+  - [x] Smart POS Split-Screen (live diskon, progress bar tier, alert kredit, modal mutasi 3D).
+  - [x] Radar Piutang, Retur & Leaderboard Komisi Sales.
+  - [x] System Verification (Test Runner UI) & Portal Mitra Distributor.
 
 ## Track C: Integrasi & QA Bersama
 - [ ] Sambungkan `frontend/src/lib/api.ts` ke backend asli tanpa mock data.

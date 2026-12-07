@@ -196,3 +196,36 @@ def test_retur_penjualan_dan_system_run_tests():
     assert run_tests.status_code == 200
     body = run_tests.json()
     assert body["total"] == 6 and body["passed"] == 6 and body["failed"] == 0
+
+
+def test_detail_transaksi_id_pelanggan_piutang_dan_portal_mitra_komisi():
+    """Menguji GET /api/transaksi/{no_trx}, id_pelanggan pada piutang, dan pengecualian komisi PORTAL_MITRA."""
+    trx = client.post(
+        "/api/transaksi",
+        json={
+            "no_trx": "TRX-MITRA-01",
+            "id_pelanggan": "PLG-03",
+            "kode_gudang": "GDG-JKT",
+            "items": [{"kode": "SNK-02", "qty": 10}],
+            "nama_sales": "PORTAL_MITRA",
+        },
+    )
+    assert trx.status_code == 200
+
+    piutang = client.get("/api/piutang").json()
+    target = next(p for p in piutang if p["no_trx"] == "TRX-MITRA-01")
+    assert target["id_pelanggan"] == "PLG-03"
+
+    det = client.get("/api/transaksi/TRX-MITRA-01")
+    assert det.status_code == 200
+    det_body = det.json()
+    assert det_body["tipe_pelanggan"] == "Distributor"
+    assert det_body["kode_gudang"] == "GDG-JKT"
+    assert len(det_body["items"]) == 1 and det_body["items"][0]["kode_produk"] == "SNK-02"
+
+    # Lunasi transaksi PORTAL_MITRA -> komisi karyawan harus tetap 0
+    bayar = client.post("/api/piutang/TRX-MITRA-01/bayar", json={"jumlah_bayar": det_body["sisa_piutang"]})
+    assert bayar.status_code == 200 and bayar.json()["status"] == "Lunas"
+    kom = client.get("/api/komisi").json()
+    assert kom["total_komisi"] == 0.0
+    assert all(r["salesman"] != "PORTAL_MITRA" for r in kom["rincian"])

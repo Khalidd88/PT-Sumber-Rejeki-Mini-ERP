@@ -67,6 +67,7 @@ def _uji_f2_harga_diskon_kredit() -> None:
     assert harga_untuk(p, "Distributor") == 9000.0
     assert hitung_diskon_volume(99) == 0.0
     assert hitung_diskon_volume(100) == 0.05
+    assert hitung_diskon_volume(499) == 0.05
     assert hitung_diskon_volume(500) == 0.08
     kredit_over = cek_batas_kredit(data["pelanggan"]["PLG-02"], 4500000.0, 1000000.0)
     assert kredit_over["melewati"] is True and kredit_over["peringatan"] is not None
