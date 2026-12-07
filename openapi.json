@@ -1,0 +1,1570 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "PT Sumber Rejeki Mini-ERP API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login",
+        "description": "Memverifikasi kredensial pengguna untuk Portal Internal atau Portal Mitra.",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/produk": {
+      "get": {
+        "summary": "List Produk",
+        "description": "Mengambil seluruh daftar master produk.",
+        "operationId": "list_produk_api_produk_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProdukOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Produk Api Produk Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Produk",
+        "description": "Menambah atau memperbarui data master produk.",
+        "operationId": "create_produk_api_produk_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProdukCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProdukOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/pelanggan": {
+      "get": {
+        "summary": "List Pelanggan",
+        "description": "Mengambil seluruh daftar master pelanggan.",
+        "operationId": "list_pelanggan_api_pelanggan_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PelangganOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Pelanggan Api Pelanggan Get"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Pelanggan",
+        "description": "Menambah data master pelanggan baru.",
+        "operationId": "create_pelanggan_api_pelanggan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PelangganCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PelangganOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gudang": {
+      "get": {
+        "summary": "List Gudang",
+        "description": "Mengambil seluruh daftar master gudang.",
+        "operationId": "list_gudang_api_gudang_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GudangOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Gudang Api Gudang Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/gudang/map-status": {
+      "get": {
+        "summary": "Gudang Map Status",
+        "description": "Mengambil status stok dan indikator warna setiap gudang untuk peta 3D.",
+        "operationId": "gudang_map_status_api_gudang_map_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/GudangMapStatus"
+                  },
+                  "type": "array",
+                  "title": "Response Gudang Map Status Api Gudang Map Status Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transaksi/simulasi": {
+      "post": {
+        "summary": "Simulasi Transaksi",
+        "description": "Mensimulasikan perhitungan harga bertingkat, diskon, dan cek kredit tanpa menyimpan.",
+        "operationId": "simulasi_transaksi_api_transaksi_simulasi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransaksiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransaksiOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transaksi": {
+      "post": {
+        "summary": "Buat Transaksi Baru",
+        "description": "Membuat transaksi penjualan baru, memotong stok gudang, dan menyimpan ke DB.",
+        "operationId": "buat_transaksi_baru_api_transaksi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TransaksiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransaksiOut"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mutasi/rekomendasi": {
+      "post": {
+        "summary": "Mutasi Rekomendasi",
+        "description": "Mencari gudang terdekat menggunakan Haversine untuk memenuhi kekurangan stok.",
+        "operationId": "mutasi_rekomendasi_api_mutasi_rekomendasi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MutasiRekomendasiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutasiRekomendasiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mutasi/eksekusi": {
+      "post": {
+        "summary": "Mutasi Eksekusi",
+        "description": "Mengeksekusi mutasi stok antar gudang dan mencatat riwayat mutasi di DB.",
+        "operationId": "mutasi_eksekusi_api_mutasi_eksekusi_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MutasiEksekusiRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MutasiEksekusiResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/piutang": {
+      "get": {
+        "summary": "List Piutang",
+        "description": "Mengambil daftar piutang belum lunas beserta umur piutang.",
+        "operationId": "list_piutang_api_piutang_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PiutangOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Piutang Api Piutang Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/piutang/{no_trx}/bayar": {
+      "post": {
+        "summary": "Bayar Piutang",
+        "description": "Mencatat pembayaran cicilan atau pelunasan piutang pada transaksi.",
+        "operationId": "bayar_piutang_api_piutang__no_trx__bayar_post",
+        "parameters": [
+          {
+            "name": "no_trx",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "No Trx"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BayarRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BayarResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/retur": {
+      "post": {
+        "summary": "Retur Penjualan",
+        "description": "Memproses retur penjualan dengan mengembalikan stok ke gudang dan memotong tagihan.",
+        "operationId": "retur_penjualan_api_retur_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/komisi": {
+      "get": {
+        "summary": "Get Komisi",
+        "description": "Menghitung komisi 2% per salesman dari seluruh transaksi berstatus Lunas.",
+        "operationId": "get_komisi_api_komisi_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KomisiResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/laporan/ringkasan": {
+      "get": {
+        "summary": "Get Laporan Ringkasan",
+        "description": "Menyajikan ringkasan omzet, piutang, produk terlaris, margin, dan penjualan salesman.",
+        "operationId": "get_laporan_ringkasan_api_laporan_ringkasan_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaporanRingkasanResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/system/run-tests": {
+      "post": {
+        "summary": "Run System Tests",
+        "description": "Menjalankan pengujian Core Engine dari data_uji.py dan mengembalikan hasil JSON.",
+        "operationId": "run_system_tests_api_system_run_tests_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunTestsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BayarRequest": {
+        "properties": {
+          "jumlah_bayar": {
+            "type": "number",
+            "exclusiveMinimum": 0.0,
+            "title": "Jumlah Bayar"
+          }
+        },
+        "type": "object",
+        "required": [
+          "jumlah_bayar"
+        ],
+        "title": "BayarRequest",
+        "description": "Request pembayaran cicilan atau pelunasan piutang."
+      },
+      "BayarResponse": {
+        "properties": {
+          "no_trx": {
+            "type": "string",
+            "title": "No Trx"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "sisa_piutang": {
+            "type": "number",
+            "title": "Sisa Piutang"
+          }
+        },
+        "type": "object",
+        "required": [
+          "no_trx",
+          "status",
+          "sisa_piutang"
+        ],
+        "title": "BayarResponse",
+        "description": "Response setelah pembayaran piutang dicatat."
+      },
+      "DetailTransaksiOut": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "qty_retur": {
+            "type": "integer",
+            "title": "Qty Retur"
+          },
+          "harga_satuan": {
+            "type": "number",
+            "title": "Harga Satuan"
+          },
+          "harga_netto": {
+            "type": "number",
+            "title": "Harga Netto"
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "nama",
+          "qty",
+          "qty_retur",
+          "harga_satuan",
+          "harga_netto",
+          "subtotal"
+        ],
+        "title": "DetailTransaksiOut",
+        "description": "Rincian item dalam response transaksi."
+      },
+      "GudangMapStatus": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          },
+          "status_warna": {
+            "type": "string",
+            "title": "Status Warna"
+          },
+          "total_stok": {
+            "type": "integer",
+            "title": "Total Stok"
+          },
+          "stok_produk": {
+            "items": {
+              "$ref": "#/components/schemas/StokItemStatus"
+            },
+            "type": "array",
+            "title": "Stok Produk"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "nama",
+          "lat",
+          "lng",
+          "status_warna",
+          "total_stok",
+          "stok_produk"
+        ],
+        "title": "GudangMapStatus",
+        "description": "Status agregat gudang untuk visualisasi peta 3D."
+      },
+      "GudangOut": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "nama",
+          "lat",
+          "lng"
+        ],
+        "title": "GudangOut",
+        "description": "Response data master gudang."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HasilUjiItem": {
+        "properties": {
+          "fitur": {
+            "type": "string",
+            "title": "Fitur"
+          },
+          "skenario": {
+            "type": "string",
+            "title": "Skenario"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "detail": {
+            "type": "string",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "fitur",
+          "skenario",
+          "status",
+          "detail"
+        ],
+        "title": "HasilUjiItem",
+        "description": "Hasil satu skenario pengujian dari data_uji.py."
+      },
+      "ItemTransaksiIn": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "qty": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "qty"
+        ],
+        "title": "ItemTransaksiIn",
+        "description": "Item produk dan kuantitas dalam transaksi."
+      },
+      "KandidatMutasi": {
+        "properties": {
+          "kode_gudang": {
+            "type": "string",
+            "title": "Kode Gudang"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "stok_tersedia": {
+            "type": "integer",
+            "title": "Stok Tersedia"
+          },
+          "jarak_km": {
+            "type": "number",
+            "title": "Jarak Km"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode_gudang",
+          "nama",
+          "stok_tersedia",
+          "jarak_km"
+        ],
+        "title": "KandidatMutasi",
+        "description": "Kandidat gudang sumber mutasi beserta jarak Haversine."
+      },
+      "KomisiItem": {
+        "properties": {
+          "salesman": {
+            "type": "string",
+            "title": "Salesman"
+          },
+          "komisi": {
+            "type": "number",
+            "title": "Komisi"
+          }
+        },
+        "type": "object",
+        "required": [
+          "salesman",
+          "komisi"
+        ],
+        "title": "KomisiItem",
+        "description": "Rincian komisi per salesman."
+      },
+      "KomisiResponse": {
+        "properties": {
+          "total_komisi": {
+            "type": "number",
+            "title": "Total Komisi"
+          },
+          "rincian": {
+            "items": {
+              "$ref": "#/components/schemas/KomisiItem"
+            },
+            "type": "array",
+            "title": "Rincian"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_komisi",
+          "rincian"
+        ],
+        "title": "KomisiResponse",
+        "description": "Response total dan rincian komisi salesman."
+      },
+      "LaporanRingkasanResponse": {
+        "properties": {
+          "total_omzet": {
+            "type": "number",
+            "title": "Total Omzet"
+          },
+          "total_piutang": {
+            "type": "number",
+            "title": "Total Piutang"
+          },
+          "produk_terlaris": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Produk Terlaris"
+          },
+          "analisis_margin": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Analisis Margin"
+          },
+          "penjualan_salesman": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Penjualan Salesman"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_omzet",
+          "total_piutang",
+          "produk_terlaris",
+          "analisis_margin",
+          "penjualan_salesman"
+        ],
+        "title": "LaporanRingkasanResponse",
+        "description": "Response ringkasan laporan terlaris, margin, dan penjualan salesman."
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest",
+        "description": "Request login portal internal atau mitra."
+      },
+      "LoginResponse": {
+        "properties": {
+          "user_id": {
+            "type": "integer",
+            "title": "User Id"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role"
+          },
+          "id_pelanggan": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Pelanggan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "user_id",
+          "nama",
+          "role"
+        ],
+        "title": "LoginResponse",
+        "description": "Response hasil login sesuai kontrak API."
+      },
+      "MutasiEksekusiRequest": {
+        "properties": {
+          "kode_asal": {
+            "type": "string",
+            "title": "Kode Asal"
+          },
+          "kode_tujuan": {
+            "type": "string",
+            "title": "Kode Tujuan"
+          },
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "qty": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Qty"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode_asal",
+          "kode_tujuan",
+          "kode_produk",
+          "qty"
+        ],
+        "title": "MutasiEksekusiRequest",
+        "description": "Request eksekusi perpindahan stok antar gudang."
+      },
+      "MutasiEksekusiResponse": {
+        "properties": {
+          "kode_asal": {
+            "type": "string",
+            "title": "Kode Asal"
+          },
+          "kode_tujuan": {
+            "type": "string",
+            "title": "Kode Tujuan"
+          },
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode_asal",
+          "kode_tujuan",
+          "kode_produk",
+          "qty",
+          "status"
+        ],
+        "title": "MutasiEksekusiResponse",
+        "description": "Response hasil eksekusi mutasi stok."
+      },
+      "MutasiRekomendasiRequest": {
+        "properties": {
+          "kode_gudang_asal": {
+            "type": "string",
+            "title": "Kode Gudang Asal"
+          },
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "qty_dibutuhkan": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Qty Dibutuhkan"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode_gudang_asal",
+          "kode_produk",
+          "qty_dibutuhkan"
+        ],
+        "title": "MutasiRekomendasiRequest",
+        "description": "Request pencarian gudang terdekat untuk mutasi stok."
+      },
+      "MutasiRekomendasiResponse": {
+        "properties": {
+          "perlu_mutasi": {
+            "type": "boolean",
+            "title": "Perlu Mutasi"
+          },
+          "kekurangan": {
+            "type": "integer",
+            "title": "Kekurangan"
+          },
+          "kandidat": {
+            "items": {
+              "$ref": "#/components/schemas/KandidatMutasi"
+            },
+            "type": "array",
+            "title": "Kandidat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "perlu_mutasi",
+          "kekurangan",
+          "kandidat"
+        ],
+        "title": "MutasiRekomendasiResponse",
+        "description": "Response rekomendasi mutasi stok antar gudang."
+      },
+      "PelangganCreate": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "tipe": {
+            "type": "string",
+            "title": "Tipe"
+          },
+          "batas_kredit": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Batas Kredit"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nama",
+          "tipe",
+          "batas_kredit",
+          "lat",
+          "lng"
+        ],
+        "title": "PelangganCreate",
+        "description": "Request tambah pelanggan baru."
+      },
+      "PelangganOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "tipe": {
+            "type": "string",
+            "title": "Tipe"
+          },
+          "batas_kredit": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Batas Kredit"
+          },
+          "lat": {
+            "type": "number",
+            "title": "Lat"
+          },
+          "lng": {
+            "type": "number",
+            "title": "Lng"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "nama",
+          "tipe",
+          "batas_kredit",
+          "lat",
+          "lng"
+        ],
+        "title": "PelangganOut",
+        "description": "Response data pelanggan."
+      },
+      "PiutangOut": {
+        "properties": {
+          "no_trx": {
+            "type": "string",
+            "title": "No Trx"
+          },
+          "nama_pelanggan": {
+            "type": "string",
+            "title": "Nama Pelanggan"
+          },
+          "sisa_piutang": {
+            "type": "number",
+            "title": "Sisa Piutang"
+          },
+          "umur_hari": {
+            "type": "integer",
+            "title": "Umur Hari"
+          },
+          "hari_telat": {
+            "type": "integer",
+            "title": "Hari Telat"
+          },
+          "kategori": {
+            "type": "string",
+            "title": "Kategori"
+          }
+        },
+        "type": "object",
+        "required": [
+          "no_trx",
+          "nama_pelanggan",
+          "sisa_piutang",
+          "umur_hari",
+          "hari_telat",
+          "kategori"
+        ],
+        "title": "PiutangOut",
+        "description": "Response daftar umur piutang aktif."
+      },
+      "ProdukCreate": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "harga_modal": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Modal"
+          },
+          "harga_ritel": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Ritel"
+          },
+          "reorder_point": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reorder Point"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "nama",
+          "harga_modal",
+          "harga_ritel",
+          "reorder_point"
+        ],
+        "title": "ProdukCreate",
+        "description": "Request tambah/perbarui produk."
+      },
+      "ProdukOut": {
+        "properties": {
+          "kode": {
+            "type": "string",
+            "title": "Kode"
+          },
+          "nama": {
+            "type": "string",
+            "title": "Nama"
+          },
+          "harga_modal": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Modal"
+          },
+          "harga_ritel": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Harga Ritel"
+          },
+          "reorder_point": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Reorder Point"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode",
+          "nama",
+          "harga_modal",
+          "harga_ritel",
+          "reorder_point"
+        ],
+        "title": "ProdukOut",
+        "description": "Response data produk."
+      },
+      "ReturRequest": {
+        "properties": {
+          "no_trx": {
+            "type": "string",
+            "title": "No Trx"
+          },
+          "kode_gudang": {
+            "type": "string",
+            "title": "Kode Gudang"
+          },
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "qty_retur": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Qty Retur"
+          }
+        },
+        "type": "object",
+        "required": [
+          "no_trx",
+          "kode_gudang",
+          "kode_produk",
+          "qty_retur"
+        ],
+        "title": "ReturRequest",
+        "description": "Request retur penjualan ke gudang tertentu."
+      },
+      "ReturResponse": {
+        "properties": {
+          "no_trx": {
+            "type": "string",
+            "title": "No Trx"
+          },
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "qty_retur": {
+            "type": "integer",
+            "title": "Qty Retur"
+          },
+          "nilai_retur": {
+            "type": "number",
+            "title": "Nilai Retur"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "sisa_piutang": {
+            "type": "number",
+            "title": "Sisa Piutang"
+          }
+        },
+        "type": "object",
+        "required": [
+          "no_trx",
+          "kode_produk",
+          "qty_retur",
+          "nilai_retur",
+          "status",
+          "sisa_piutang"
+        ],
+        "title": "ReturResponse",
+        "description": "Response hasil pemrosesan retur penjualan."
+      },
+      "RunTestsResponse": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "passed": {
+            "type": "integer",
+            "title": "Passed"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/HasilUjiItem"
+            },
+            "type": "array",
+            "title": "Results"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "passed",
+          "failed",
+          "results"
+        ],
+        "title": "RunTestsResponse",
+        "description": "Response eksekusi Live Test Runner."
+      },
+      "StokItemStatus": {
+        "properties": {
+          "kode_produk": {
+            "type": "string",
+            "title": "Kode Produk"
+          },
+          "nama_produk": {
+            "type": "string",
+            "title": "Nama Produk"
+          },
+          "qty": {
+            "type": "integer",
+            "title": "Qty"
+          },
+          "reorder_point": {
+            "type": "integer",
+            "title": "Reorder Point"
+          },
+          "status_stok": {
+            "type": "string",
+            "title": "Status Stok"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kode_produk",
+          "nama_produk",
+          "qty",
+          "reorder_point",
+          "status_stok"
+        ],
+        "title": "StokItemStatus",
+        "description": "Status stok satu produk di dalam gudang."
+      },
+      "TransaksiOut": {
+        "properties": {
+          "no_trx": {
+            "type": "string",
+            "title": "No Trx"
+          },
+          "id_pelanggan": {
+            "type": "string",
+            "title": "Id Pelanggan"
+          },
+          "nama_pelanggan": {
+            "type": "string",
+            "title": "Nama Pelanggan"
+          },
+          "tipe_pelanggan": {
+            "type": "string",
+            "title": "Tipe Pelanggan"
+          },
+          "salesman": {
+            "type": "string",
+            "title": "Salesman"
+          },
+          "tanggal": {
+            "type": "string",
+            "title": "Tanggal"
+          },
+          "jatuh_tempo": {
+            "type": "string",
+            "title": "Jatuh Tempo"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "subtotal": {
+            "type": "number",
+            "title": "Subtotal"
+          },
+          "diskon_persen": {
+            "type": "number",
+            "title": "Diskon Persen"
+          },
+          "nilai_diskon": {
+            "type": "number",
+            "title": "Nilai Diskon"
+          },
+          "total": {
+            "type": "number",
+            "title": "Total"
+          },
+          "sisa_piutang": {
+            "type": "number",
+            "title": "Sisa Piutang"
+          },
+          "total_retur": {
+            "type": "number",
+            "title": "Total Retur"
+          },
+          "peringatan_kredit": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peringatan Kredit"
+          },
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/DetailTransaksiOut"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "required": [
+          "no_trx",
+          "id_pelanggan",
+          "nama_pelanggan",
+          "tipe_pelanggan",
+          "salesman",
+          "tanggal",
+          "jatuh_tempo",
+          "status",
+          "subtotal",
+          "diskon_persen",
+          "nilai_diskon",
+          "total",
+          "sisa_piutang",
+          "total_retur",
+          "detail"
+        ],
+        "title": "TransaksiOut",
+        "description": "Response hasil simulasi atau penyimpanan transaksi."
+      },
+      "TransaksiRequest": {
+        "properties": {
+          "id_pelanggan": {
+            "type": "string",
+            "title": "Id Pelanggan"
+          },
+          "kode_gudang": {
+            "type": "string",
+            "title": "Kode Gudang",
+            "default": "GDG-JKT"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ItemTransaksiIn"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "salesman": {
+            "type": "string",
+            "title": "Salesman",
+            "default": "Admin"
+          },
+          "no_trx": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Trx"
+          },
+          "tanggal": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tanggal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id_pelanggan",
+          "items"
+        ],
+        "title": "TransaksiRequest",
+        "description": "Request simulasi atau pembuatan transaksi penjualan."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
